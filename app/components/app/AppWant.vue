@@ -1,8 +1,23 @@
-.want {
+<template>
+  <div class="app-want">
+    <p class="app-want__title">Я ХОЧУ:</p>
+    <div class="app-want__select">
+      <button type="button" class="btn btn--red app-want__btn">
+        Провести мероприятие
+      </button>
+      <button type="button" class="btn app-want__btn">Стать арендатором</button>
+    </div>
+  </div>
+</template>
+
+<script setup></script>
+
+<style lang="less">
+.app-want {
   .container();
   margin-top: 100px;
   margin-bottom: 200px;
-  
+
   @media @bw1340 {
     margin-top: 73px;
     margin-bottom: 130px;
@@ -15,14 +30,14 @@
 
   &__title {
     box-sizing: border-box;
-    display: flex;            // Делаем флексом
-    justify-content: center;  // Посередине флекса
-    align-items: center;      // По обоим осям
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin: 0 auto 46px;
     font-family: @font2;
     font-size: 22px;
     line-height: 30px;
-    
+
     @media @bw1340 {
       margin-bottom: 43px;
       font-size: 16px;
@@ -46,7 +61,7 @@
     @media @bw1660 {
       width: 604px;
     }
-    
+
     @media @bw1340 {
       width: 566px;
     }
@@ -58,3 +73,4 @@
     }
   }
 }
+</style>

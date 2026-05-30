@@ -1,3 +1,48 @@
+<template>
+  <article class="article-card">
+    <a href="#" class="article-card__link">
+      <picture class="article-card__picture">
+        <source media="(max-width: 450px)" type="image/webp" :srcset="article.img_webp" />
+        <source media="(max-width: 450px)" :srcset="article.img" />
+        <source media="(max-width: 1169px)" type="image/webp" :srcset="article.img_tablet_webp" />
+        <source media="(max-width: 1169px)" :srcset="article.img_tablet" />
+        <source type="image/webp" :srcset="article.img_webp" />
+        <img :src="article.img" :alt="article.alt" class="article-card__img" />
+      </picture>
+    </a>
+
+    <div class="article-card__info">
+      <time :datetime="article.date" class="article-card__time">{{ formattedDate }}</time>
+      <a href="#" class="article-card__title-link">
+        <h4 class="article-card__title">{{ article.title }}</h4>
+        <div class="article-card__arrow arrow">
+          <SvgIcon class="arrow__icon" name="arrow" width="92" height="62" />
+        </div>
+      </a>
+      <p class="article-card__description">{{ article.description }}</p>
+    </div>
+  </article>
+</template>
+
+<script setup>
+const props = defineProps({
+  article: {
+    type: Object,
+    required: true
+  }
+})
+
+const formattedDate = computed(() => {
+  const date = new Date(props.article.date)
+  return date.toLocaleString('ru-RU', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  })
+})
+</script>
+
+<style lang="less">
 .article-card {
   box-sizing: border-box;
   display: flex;
@@ -6,11 +51,6 @@
 
   @media @bw1340 {
     flex-direction: column;
-    // max-width: 708px;
-  }
-
-  @media @bw768 {
-    // max-width: 464px;
   }
 
   & + .article-card {
@@ -19,7 +59,7 @@
     @media @bw1340 {
       margin-top: 100px;
     }
-    
+
     @media @bw768 {
       margin-top: 80px;
     }
@@ -84,6 +124,7 @@
     width: 100%;
     transition: box-shadow 0.2s;
     overflow: hidden;
+
     &::after {
       content: "";
       display: block;
@@ -206,3 +247,4 @@
     }
   }
 }
+</style>

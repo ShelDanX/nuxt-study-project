@@ -1,4 +1,60 @@
-.about {
+<template>
+  <section class="app-about">
+    <div class="app-about__section-title section-title">О НАС</div>
+
+    <div class="app-about__intro">
+      <h2 class="app-about__title app-about__title--intro">Проект «Millennials»</h2>
+      <p class="app-about__text app-about__text--intro">
+        Вдохновлен молодыми идейными людьми, увлеченными творчеством, эмоциями и
+        желанием сделать мир лучше, проявить себя. У них есть талант и стремление,
+        у нас возможность помочь им воплотить их мечту в реальность.
+      </p>
+    </div>
+
+    <div class="app-about__block">
+      <picture class="app-about__picture">
+        <img src="@/assets/images/about/about-main.jpg" class="app-about__img" alt="pic" />
+      </picture>
+      <h3 class="app-about__title">
+        Мы предоставляем площади для вашего мероприятия
+      </h3>
+      <picture class="app-about__picture2">
+        <img src="@/assets/images/about/about-side.jpg" class="app-about__img" alt="pic" />
+      </picture>
+      <p class="app-about__text">
+        И оказываем помощь с организацией, если вам это нужно. <br />
+        Наша цель: вовлечь в культурную жизнь города как можно больше людей,
+        помочь молодым ребятам сделать первые шаги к своей мечте и рассказать всем
+        о том, что их волнует.
+      </p>
+    </div>
+
+    <div class="app-about__cta">
+      <picture class="app-about__picture3">
+        <img
+          src="@/assets/images/about/about-cta.jpg"
+          class="app-about__img app-about__img--cta"
+          alt="Городское пространство с людьми"
+        />
+      </picture>
+      <p class="app-about__text app-about__text--cta">
+        Мы уже успешно организовали и провели более 100 проектов. Посмотрите,
+        как это было классно.
+      </p>
+      <a class="app-about__cta-link link" href="#">
+        <span class="app-about__cta-link-text">Смотреть</span>
+        <div class="app-about__cta-arrow arrow">
+          <SvgIcon class="arrow__icon" name="arrow" width="91" height="60" />
+        </div>
+      </a>
+    </div>
+  </section>
+</template>
+
+<script setup></script>
+
+<style lang="less">
+.app-about {
   .container();
   margin-bottom: 73px;
 
@@ -92,10 +148,8 @@
       position: absolute;
       top: -20px;
       left: -50px;
-
       width: calc(100% + 50px + 10px);
       height: 246px;
-
       background-color: @red;
       z-index: -1;
 
@@ -283,3 +337,4 @@
     bottom: 0;
   }
 }
+</style>
