@@ -34,6 +34,8 @@
     <div class="event__container">
       <div class="content event__content" v-html="data.content"></div>
     </div>
+
+    <AppReserve />
   </article>
 </template>
 

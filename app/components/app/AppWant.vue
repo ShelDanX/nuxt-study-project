@@ -7,7 +7,9 @@
       </button>
       <button type="button" class="btn app-want__btn">Стать арендатором</button>
     </div>
-    <ModalWindow alive :name="'getOffer'" :title="'Заполните форму<br />и мы подберем площадку'" />
+    <ModalWindow alive :name="'getOffer'" :title="'Заполните форму<br />и мы подберем площадку'">
+      <EventsForm />
+    </ModalWindow>
   </div>
 </template>
 
