@@ -2,15 +2,22 @@
   <div class="app-want">
     <p class="app-want__title">Я ХОЧУ:</p>
     <div class="app-want__select">
-      <button type="button" class="btn btn--red app-want__btn">
+      <button type="button" class="btn btn--red app-want__btn" @click="openOffer">
         Провести мероприятие
       </button>
       <button type="button" class="btn app-want__btn">Стать арендатором</button>
     </div>
+    <ModalWindow alive :name="'getOffer'" :title="'Заполните форму<br />и мы подберем площадку'" />
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+const store = useStore();
+
+const openOffer = () => {
+  store.openModal('getOffer');
+}
+</script>
 
 <style lang="less">
 .app-want {
