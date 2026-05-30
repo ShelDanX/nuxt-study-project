@@ -7,8 +7,8 @@
         <ContactsCard v-for="card in contacts" :key="card.title" :card="card" />
       </div>
 
-      <div class="app-contacts__map">
-        <img src="/images/map.jpg" alt="Карта" />
+      <div class="app-contacts__map-container">
+        <TheMap class="app-contacts__map" />
       </div>
     </div>
   </section>
@@ -89,6 +89,28 @@ const contacts = [
       flex-direction: column;
       gap: 40px;
     }
+  }
+
+  &__map-container {
+    width: 750px;
+    height: 490px;
+    margin-left: auto;
+
+    @media @bw1020 {
+      width: 100%;
+      height: 465px;
+      margin-bottom: 125px;
+    }
+
+    @media @bw768 {
+      margin-bottom: 65px;
+    }
+  }
+
+  &__map {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 }
 </style>

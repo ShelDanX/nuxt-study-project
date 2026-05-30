@@ -4,14 +4,7 @@
       <div class="app-upcoming__container">
         <h2 class="app-upcoming__title section-title">Мероприятия</h2>
 
-        <div class="app-upcoming__list">
-          <EventCard
-            v-for="event in events"
-            :key="event.slug"
-            :event="event"
-            class="app-upcoming__event-card"
-          />
-        </div>
+        <TheSwiper :list="events" :component="EventCard" />
 
         <NuxtLink to="/events" class="app-upcoming__link link">Смотреть все</NuxtLink>
       </div>
@@ -20,11 +13,13 @@
 </template>
 
 <script setup>
+import EventCard from '@/components/event/EventCard.vue'
+
 const { data } = await useAsyncData('upcoming-events', () => {
   return $fetch('http://localhost:3000/json/events.json')
 })
 
-const events = computed(() => data.value?.slice(0, 3) ?? [])
+const events = computed(() => data.value ?? [])
 </script>
 
 <style lang="less">
@@ -85,17 +80,6 @@ const events = computed(() => data.value?.slice(0, 3) ?? [])
     .container();
     display: flex;
     flex-direction: column;
-  }
-
-  &__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 60px;
-  }
-
-  &__event-card {
-    flex: 1 1 280px;
-    max-width: 406px;
   }
 
   &__link {
