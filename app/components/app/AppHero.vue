@@ -18,6 +18,7 @@
   &__text {
     margin: 0;
     font-family: @font2;
+    font-weight: 400;
     font-size: 45px;
     line-height: 58px;
 
