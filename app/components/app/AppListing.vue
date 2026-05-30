@@ -1,10 +1,35 @@
-.listing {
+<template>
+  <section class="app-listing">
+    <h1 class="app-listing__title section-title">{{ title }}</h1>
+
+    <div class="app-listing__list">
+      <slot />
+    </div>
+
+    <button type="button" class="more-btn app-listing__more-btn">
+      Показать всё
+      <SvgIcon class="more-btn__arrow" name="arrow" width="92" height="62" />
+    </button>
+  </section>
+</template>
+
+<script setup>
+defineProps({
+  title: {
+    type: String,
+    required: true
+  }
+})
+</script>
+
+<style lang="less">
+.app-listing {
   .container();
   display: flex;
   flex-direction: column;
   margin-top: 0;
 
-  &__events-list {
+  &__list {
     display: flex;
     flex-wrap: wrap;
     margin: 0 -29px -120px;
@@ -31,9 +56,13 @@
     }
   }
 
-  &__event-card {
+  &__card {
     width: calc(33.3333% - 58px);
     margin: 0 29px 120px;
+
+    @media @bw1660 {
+      margin: 0 20px 100px;
+    }
 
     @media @bw1340 {
       width: calc(33.3333% - 30px);
@@ -56,12 +85,10 @@
     }
   }
 
-  &__link {
+  &__more-btn {
     width: fit-content;
-    padding: 15px 0px 15px 40px;
     margin-top: 70px;
-    text-align: end;
-    align-self: end;
+    align-self: center;
 
     @media @bw1660 {
       margin-top: 58px;
@@ -72,3 +99,4 @@
     }
   }
 }
+</style>
