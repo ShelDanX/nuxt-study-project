@@ -11,31 +11,7 @@
           <a href="#" class="page-footer__menu-link link">Контакты</a>
         </nav>
       </div>
-      <form class="page-footer__subscription">
-        <label class="field page-footer__field">
-          <span class="page-footer__label">Подпишись и будь в курсе происходящего</span>
-          <div class="page-footer__send">
-            <input
-              class="page-footer__input field__input"
-              type="email"
-              placeholder="Email"
-              name="sub_email"
-              required
-            />
-            <button class="btn btn--sub page-footer__btn">Подписаться</button>
-          </div>
-        </label>
-        <label class="check page-footer__agree">
-          <input
-            class="check__input page-footer__check"
-            type="checkbox"
-            name="sub_agree"
-            required
-          />
-          <span class="check__mark"></span>
-          <span class="page-footer__agree-label check__label--s">Согласен на обработку персональных данных</span>
-        </label>
-      </form>
+      <SubscribeForm />
     </div>
     <div class="page-footer__bottom">
       <nav class="page-footer__meta">
@@ -143,88 +119,20 @@
     }
   }
 
-  &__subscription {
-    display: flex;
-    flex-direction: column;
-  }
-
-  &__label {
+  &__label--c {
     font-size: 16px;
     font-weight: 600;
     line-height: 22px;
-    margin-top: 0;
-    margin-bottom: 14px;
+    margin: 0;
 
-    @media @bw768 {
-      font-size: 13px;
-      line-height: 18px;
+    @media @bw1340 {
+      font-size: 14px;
+      line-height: 19px;
     }
 
-    &--c {
-      margin-bottom: 0;
-
-      @media @bw1340 {
-        font-size: 14px;
-        line-height: 19px;
-      }
-
-      @media @bw768 {
-        font-size: 14px;
-        line-height: 19px;
-      }
-    }
-  }
-
-  &__send {
-    display: flex;
-    margin-bottom: 15px;
-    max-width: 405px;
-    min-width: 388px;
-    width: 30%;
-
     @media @bw768 {
-      width: 100vw;
-      min-width: 0;
-      max-width: none;
-      margin-left: -20px;
-    }
-  }
-
-  &__input {
-    border-radius: 0;
-    padding: 15px 28px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 19px;
-    height: 49px;
-    width: auto;
-    flex: 1 1 auto;
-    min-width: 0;
-
-    @media @bw768 {
-      height: 47px;
-      padding: 14.5px 20px;
-      font-size: 12px;
-      line-height: 16px;
-    }
-  }
-
-  &__btn {
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-
-  &__agree {
-    display: flex;
-    justify-content: center;
-  }
-
-  &__agree-label {
-    margin: auto 0;
-
-    @media @bw768 {
-      font-size: 12px;
-      line-height: 16px;
+      font-size: 14px;
+      line-height: 19px;
     }
   }
 
