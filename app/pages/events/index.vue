@@ -8,6 +8,9 @@
         class="app-listing__card"
       />
     </AppListing>
+
+    <AppService class="events__service" />
+    <AppWant class="events__want" />
   </div>
 </template>
 
